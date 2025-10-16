@@ -12,7 +12,7 @@ object f_patientregistration: Tf_patientregistration
   Font.Name = 'Calibri'
   Font.Style = []
   OldCreateOrder = False
-  Position = poDesktopCenter
+  Position = poScreenCenter
   OnClose = FormClose
   PixelsPerInch = 96
   TextHeight = 15
@@ -1344,8 +1344,11 @@ object f_patientregistration: Tf_patientregistration
             E0171A811CE8F7E0E9CD0000000049454E44AE426082}
           Kind = bkGlyph
         end>
+      Properties.CharCase = ecUpperCase
+      Properties.OnButtonClick = cxButtonEdit1PropertiesButtonClick
       Style.BorderColor = cl3DLight
       TabOrder = 0
+      OnKeyPress = cxButtonEdit1KeyPress
       Height = 32
       Width = 320
     end

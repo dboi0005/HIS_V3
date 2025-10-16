@@ -63,10 +63,18 @@ type
     SpeedButton1: TSpeedButton;
     SpeedButton2: TSpeedButton;
     SpeedButton7: TSpeedButton;
+    procedure SpeedButton7Click(Sender: TObject);
+    procedure FormClose(Sender: TObject; var Action: TCloseAction);
+    procedure SpeedButton4Click(Sender: TObject);
+    procedure cxTextEdit1KeyPress(Sender: TObject; var Key: Char);
+    procedure cxTextEdit2KeyPress(Sender: TObject; var Key: Char);
+    procedure cxDateEdit1KeyPress(Sender: TObject; var Key: Char);
+    procedure cxDateEdit1PropertiesChange(Sender: TObject);
   private
     { Private declarations }
   public
     { Public declarations }
+    procedure checkReqFields;
   end;
 
 var
@@ -77,5 +85,88 @@ implementation
 {$R *.dfm}
 
 uses dm1;
+
+procedure Tf_newPatientSearch.checkReqFields;
+begin
+  if cxTextEdit1.Text <> '' then
+    cxTextEdit1.Style.BorderColor := cl3DLight
+  else
+    cxTextEdit1.Style.BorderColor := clRed;
+
+  if cxTextEdit2.Text <> '' then
+    cxTextEdit2.Style.BorderColor := cl3DLight
+  else
+    cxTextEdit2.Style.BorderColor := clRed;
+
+  if cxDateEdit1.Text <> '' then
+    cxDateEdit1.Style.BorderColor := cl3DLight
+  else
+    cxDateEdit1.Style.BorderColor := clRed;
+
+
+end;
+
+procedure Tf_newPatientSearch.cxDateEdit1KeyPress(Sender: TObject;
+  var Key: Char);
+begin
+  checkReqFields;
+end;
+
+procedure Tf_newPatientSearch.cxDateEdit1PropertiesChange(Sender: TObject);
+begin
+  checkReqFields
+end;
+
+procedure Tf_newPatientSearch.cxTextEdit1KeyPress(Sender: TObject;
+  var Key: Char);
+begin
+  checkReqFields;
+end;
+
+procedure Tf_newPatientSearch.cxTextEdit2KeyPress(Sender: TObject;
+  var Key: Char);
+begin
+  checkReqFields;
+end;
+
+procedure Tf_newPatientSearch.FormClose(Sender: TObject;
+  var Action: TCloseAction);
+begin
+  Action := caFree;
+end;
+
+procedure Tf_newPatientSearch.SpeedButton4Click(Sender: TObject);
+begin
+  with dm_1 do
+  begin
+    if (cxTextEdit1.Text = '') OR (cxTextEdit2.Text = '') OR (cxDateEdit1.Text = '') then
+      MessageDlg('Please fill all the required fields', mtInformation, [mbOK], 0)
+    else
+    begin
+      brw_NewPatient.Close;
+      brw_NewPatient.SQL[2] := 'WHERE "LASTNAME" = :lastname AND "FIRSTNAME" = :firstname AND "DOB" = :dob AND "CANCELLED" = ''N''';
+      brw_NewPatient.ParamByName('lastname').Value := cxTextEdit1.Text;
+      brw_NewPatient.ParamByName('firstname').Value := cxTextEdit2.Text;
+      brw_NewPatient.ParamByName('dob').Value := cxDateEdit1.Text;
+      brw_NewPatient.Open();
+
+      if brw_NewPatient.RecordCount > 0 then
+      begin
+        SpeedButton1.Enabled := False;
+        SpeedButton2.Enabled := True;
+      end
+      else
+      begin
+        SpeedButton1.Enabled := True;
+        SpeedButton2.Enabled := False;
+      end;
+    end;
+  end;
+end;
+
+procedure Tf_newPatientSearch.SpeedButton7Click(Sender: TObject);
+begin
+  Close;
+end;
 
 end.

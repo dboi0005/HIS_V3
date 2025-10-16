@@ -27,9 +27,7 @@ begin
 
   with f_patientregistration do
   begin
-    brw_patientinfo.Close;
-    brw_patientinfo.SQL[2] := 'WHERE "CANCELLED" = ''N''';
-    brw_patientinfo.Open();
+    f_patientregistration.searchPatient;
 
     ShowModal;
   end;
