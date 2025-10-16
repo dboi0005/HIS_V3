@@ -1,0 +1,25 @@
+unit dm1;
+
+interface
+
+uses
+  System.SysUtils, System.Classes;
+
+type
+  Tdm_1 = class(TDataModule)
+  private
+    { Private declarations }
+  public
+    { Public declarations }
+  end;
+
+var
+  dm_1: Tdm_1;
+
+implementation
+
+{%CLASSGROUP 'Vcl.Controls.TControl'}
+
+{$R *.dfm}
+
+end.

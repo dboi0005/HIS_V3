@@ -1,0 +1,9 @@
+object dm_1: Tdm_1
+  OldCreateOrder = False
+  Height = 578
+  Width = 812
+  object db_1: TFDConnection
+    Left = 88
+    Top = 48
+  end
+end

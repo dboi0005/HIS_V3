@@ -1,0 +1,9 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<BorlandProject>
+	<Transactions>
+    <Transaction>2025/10/13 22:26:22.444,=C:\Users\cds_itimplementation\Documents\Embarcadero\Studio\Projects\Unit2.pas</Transaction>
+    <Transaction>2025/10/13 22:27:16.532,D:\Projects\HIS_V3\SOURCE\MODULES\SIMPLELOADER\fsimpleloader.dfm=C:\Users\cds_itimplementation\Documents\Embarcadero\Studio\Projects\Unit2.dfm</Transaction>
+    <Transaction>2025/10/13 22:27:16.532,D:\Projects\HIS_V3\SOURCE\MODULES\SIMPLELOADER\fsimpleloader.pas=C:\Users\cds_itimplementation\Documents\Embarcadero\Studio\Projects\Unit2.pas</Transaction>
+    <Transaction>2025/10/13 22:27:24.734,D:\Projects\HIS_V3\SOURCE\MODULES\SIMPLELOADER\SIMPLELOADER.dproj=C:\Users\cds_itimplementation\Documents\Embarcadero\Studio\Projects\Project2.dproj</Transaction>
+  </Transactions>
+</BorlandProject>
