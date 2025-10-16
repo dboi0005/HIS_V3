@@ -68,10 +68,15 @@ type
     procedure FormClose(Sender: TObject; var Action: TCloseAction);
     procedure SpeedButton7Click(Sender: TObject);
     procedure SpeedButton4Click(Sender: TObject);
+    procedure cxButtonEdit1PropertiesButtonClick(Sender: TObject;
+      AButtonIndex: Integer);
+    procedure cxButtonEdit1KeyPress(Sender: TObject; var Key: Char);
   private
     { Private declarations }
   public
     { Public declarations }
+    patID: Integer;
+    procedure searchPatient;
   end;
 
 var
@@ -83,10 +88,32 @@ implementation
 
 uses dm1, fnewPatientSearch;
 
+procedure Tf_patientregistration.cxButtonEdit1KeyPress(Sender: TObject;
+  var Key: Char);
+begin
+  if Key = #$D then
+    searchPatient;
+end;
+
+procedure Tf_patientregistration.cxButtonEdit1PropertiesButtonClick(
+  Sender: TObject; AButtonIndex: Integer);
+begin
+  searchPatient;
+end;
+
 procedure Tf_patientregistration.FormClose(Sender: TObject;
   var Action: TCloseAction);
 begin
   Action := caFree;
+end;
+
+procedure Tf_patientregistration.searchPatient;
+begin
+  brw_patientinfo.Close;
+  brw_patientinfo.SQL[2] := 'WHERE "CANCELLED" = ''N'' AND "ID" <> 0 AND ("LASTNAME" LIKE :filter OR "FIRSTNAME" like :filter OR "ID" = :id)';
+  brw_patientinfo.ParamByName('filter').Value := '%' + cxButtonEdit1.Text + '%';
+  brw_patientinfo.ParamByName('id').AsInteger := patID;
+  brw_patientinfo.Open();
 end;
 
 procedure Tf_patientregistration.SpeedButton4Click(Sender: TObject);

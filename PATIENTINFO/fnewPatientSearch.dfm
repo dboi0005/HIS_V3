@@ -11,7 +11,8 @@ object f_newPatientSearch: Tf_newPatientSearch
   Font.Name = 'Calibri'
   Font.Style = []
   OldCreateOrder = False
-  Position = poDesktopCenter
+  Position = poScreenCenter
+  OnClose = FormClose
   PixelsPerInch = 96
   TextHeight = 15
   object Panel1: TPanel
@@ -165,6 +166,7 @@ object f_newPatientSearch: Tf_newPatientSearch
         0000000000000000000000000000000000000000000000000000000000000000
         0000000000000000000000000000000000000000000000000000}
       Layout = blGlyphTop
+      OnClick = SpeedButton4Click
     end
     object SpeedButton1: TSpeedButton
       Left = 399
@@ -307,9 +309,9 @@ object f_newPatientSearch: Tf_newPatientSearch
       Layout = blGlyphTop
     end
     object SpeedButton2: TSpeedButton
-      Left = 551
+      Left = 547
       Top = 18
-      Width = 130
+      Width = 134
       Height = 78
       Caption = 'Use Existing Registration'
       Flat = True
@@ -448,7 +450,7 @@ object f_newPatientSearch: Tf_newPatientSearch
     end
     object SpeedButton7: TSpeedButton
       Left = 687
-      Top = 15
+      Top = 18
       Width = 68
       Height = 78
       Anchors = [akTop, akRight]
@@ -586,11 +588,16 @@ object f_newPatientSearch: Tf_newPatientSearch
         0000000000000000000000000000000000000000000000000000000000000000
         0000000000000000000000000000000000000000000000000000}
       Layout = blGlyphTop
+      OnClick = SpeedButton7Click
     end
     object cxTextEdit1: TcxTextEdit
       Left = 96
       Top = 15
+      BeepOnEnter = False
+      Properties.CharCase = ecUpperCase
+      Style.BorderColor = clRed
       TabOrder = 0
+      OnKeyPress = cxTextEdit1KeyPress
       Width = 193
     end
     object cxLabel1: TcxLabel
@@ -608,7 +615,11 @@ object f_newPatientSearch: Tf_newPatientSearch
     object cxTextEdit2: TcxTextEdit
       Left = 96
       Top = 44
+      BeepOnEnter = False
+      Properties.CharCase = ecUpperCase
+      Style.BorderColor = clRed
       TabOrder = 3
+      OnKeyPress = cxTextEdit2KeyPress
       Width = 193
     end
     object cxLabel3: TcxLabel
@@ -620,6 +631,8 @@ object f_newPatientSearch: Tf_newPatientSearch
     object cxDateEdit1: TcxDateEdit
       Left = 96
       Top = 73
+      Properties.OnChange = cxDateEdit1PropertiesChange
+      Style.BorderColor = clRed
       TabOrder = 5
       Width = 193
     end
